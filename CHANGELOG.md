@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- The project has its own logo, shown at the top of the README.
+
 ## 1.1 (2026-12-07)
 
 The Firestore shop demo runs in Docker, upgrades Firebase to 13 and gets the shared accessibility panel.

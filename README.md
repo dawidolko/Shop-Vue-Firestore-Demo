@@ -2,6 +2,10 @@
   <a href="https://www.youtube.com/watch?v=WTi2i2wHPt0"><img src="docs/readme/banner.webp" alt="Shop on Vue and Firestore: a product page and a brand page" width="100%"></a>
 </p>
 
+<p align="center">
+  <img src="docs/assets/logo.svg" width="96" alt="Shop logo">
+</p>
+
 # Shop-Vue-Firestore-Demo
 
 > 🚀 **Modern E-Commerce Platform with Firebase** - A complete online store on Vue 3 and Firestore, without a backend of its own
