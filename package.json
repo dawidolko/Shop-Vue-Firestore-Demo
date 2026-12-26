@@ -1,6 +1,6 @@
 {
   "name": "shop-vue-firestore-demo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "A simple demo application showcasing how to use Vue 3 and Firebase Firestore to build a basic e-commerce (shop) app. It demonstrates CRUD (Create, Read, Update, Delete) operations for products stored in a Firestore database, all in a straightforward Vue front end.",
