@@ -11,9 +11,6 @@ import {
 
 export const useAuthStore = defineStore("authStore", {
   state: () => ({
-    /*
-     * Object from Firebase Auth
-     */
     user: null,
     userDoc: null,
     errors: {},

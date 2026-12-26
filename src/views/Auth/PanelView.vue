@@ -1,6 +1,7 @@
+<!-- The panel of the user. The address of an order comes from its shipping field, or from the invoice details when
+     there is none. -->
 <template>
   <div class="panel-container">
-    <!-- Panel Admina -->
     <div v-if="authStore.isAdmin" class="admin-main">
       <h1>Admin Panel</h1>
       <div class="tabs">
@@ -16,9 +17,6 @@
         </button>
       </div>
 
-      <!--
-        Product management
-      -->
       <div v-if="activeTab === 'products'" class="admin-section">
         <h2>Products</h2>
         <form class="product-form" @submit.prevent="handleAddProduct">
@@ -108,9 +106,6 @@
         </div>
       </div>
 
-      <!--
-        Contact messages view
-      -->
       <div v-if="activeTab === 'contacts'" class="admin-section">
         <h2>Contact Messages</h2>
         <table class="admin-table">
@@ -136,9 +131,6 @@
       </div>
     </div>
 
-    <!--
-      User panel
-    -->
     <div v-else>
       <h1>User Panel</h1>
       <p>
@@ -197,7 +189,6 @@
       </p>
     </div>
 
-    <!-- Modal for shipping details -->
     <div v-if="showModal" class="modal-overlay" @click="closeModal">
       <div class="modal-content" :class="modalType" @click.stop>
         <h3>Shipping Details</h3>
@@ -222,7 +213,6 @@
       </div>
     </div>
 
-    <!-- Komunikat modal -->
     <div
       v-if="notification.show"
       class="modal-overlay"
@@ -253,9 +243,6 @@ import { db } from "@/firebase";
 
 const authStore = useAuthStore();
 
-/*
- * Admin panel - products
- */
 const products = ref([]);
 const newProduct = ref({
   title: "",
@@ -264,29 +251,16 @@ const newProduct = ref({
   stock: 0,
 });
 
-/*
- * Admin panel - contact messages
- */
 const contactMessages = ref([]);
 
-/*
- * User panel - purchases
- */
 const purchases = ref([]);
 
-/*
- * Modal showing shipping/invoice data
- */
 const showModal = ref(false);
 const currentShipping = ref(null);
 
-// Komunikaty
 const notification = ref({
   show: false,
   message: "",
-  /*
-   * "success" or "error"
-   */
   type: "success",
 });
 
@@ -300,10 +274,6 @@ const paginatedProducts = computed(() => {
   return products.value.slice(start, start + pageSize);
 });
 
-/*
- * Builds an image URL, assuming images live under
- * http://localhost:5173/src/assets/
- */
 function getImageUrl(path) {
   if (!path) return "";
   return "http://localhost:5173/src/assets/" + path;
@@ -314,9 +284,6 @@ function formatDate(dateStr) {
   return new Date(dateStr).toLocaleString();
 }
 
-/*
- * Product CRUD
- */
 async function fetchProducts() {
   try {
     const snapshot = await getDocs(collection(db, "products"));
@@ -448,9 +415,6 @@ async function fetchPurchases() {
   }
 }
 
-/*
- * Fetches invoice_details (for shipping data), assuming one document per user
- */
 async function fetchInvoiceDetails() {
   if (!authStore.user) return null;
   try {
@@ -469,10 +433,6 @@ async function fetchInvoiceDetails() {
   return null;
 }
 
-/*
- * Shows shipping data: uses the purchase's shipping field if present,
- * otherwise falls back to invoice_details
- */
 async function showShippingDetails(purchase) {
   if (purchase.shipping) {
     currentShipping.value = purchase.shipping;
@@ -497,9 +457,6 @@ function showNotification(message, type) {
   }, 3000);
 }
 
-/*
- * Group purchases by purchase date
- */
 const groupedPurchases = computed(() => {
   const groups = {};
   purchases.value.forEach((purchase) => {
@@ -524,9 +481,6 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-/*
- * General styles
- */
 .panel-container {
   margin: 0 auto;
   margin-bottom: 170px;
@@ -534,9 +488,6 @@ onMounted(async () => {
   font-family: Arial, sans-serif;
 }
 
-/*
- * Tabs
- */
 .tabs {
   display: flex;
   gap: 10px;
@@ -554,9 +505,6 @@ onMounted(async () => {
   color: #fff;
 }
 
-/*
- * Admin section
- */
 .admin-section {
   margin-bottom: 30px;
 }
@@ -614,7 +562,6 @@ onMounted(async () => {
   cursor: pointer;
 }
 
-/* Tabele */
 .admin-table,
 .purchase-table {
   width: 100%;
@@ -635,7 +582,6 @@ onMounted(async () => {
   border-radius: 4px;
 }
 
-/* Paginacja */
 .pagination {
   display: flex;
   justify-content: center;
@@ -654,9 +600,6 @@ onMounted(async () => {
   color: #fff;
 }
 
-/*
- * Modals
- */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -703,9 +646,6 @@ onMounted(async () => {
   }
 }
 
-/*
- * Responsive
- */
 @media screen and (max-width: 768px) {
   .panel-container {
     padding: 10px;

@@ -1,3 +1,4 @@
+<!-- The products of one category, read again when the address changes. -->
 <template>
   <div class="w3-content">
     <h1 class="category-title">Category: {{ categoryName }}</h1>
@@ -37,7 +38,6 @@
         <button class="modal-close" @click="closeModal">Close</button>
       </div>
     </div>
-    <!-- Enlarged image modal -->
     <div
       v-if="showEnlargedImage"
       class="image-modal-overlay"
@@ -79,9 +79,6 @@ const modalType = ref("");
 const showEnlargedImage = ref(false);
 const enlargedImageSrc = ref("");
 
-/*
- * Fetches products of the given category from Firestore
- */
 async function fetchProductsByCategory(cat) {
   try {
     const productsRef = collection(db, "products");
@@ -97,9 +94,6 @@ async function fetchProductsByCategory(cat) {
   }
 }
 
-/*
- * Initialise on mount and when the route parameter changes
- */
 onMounted(() => {
   fetchProductsByCategory(categoryName.value);
 });
@@ -113,9 +107,6 @@ watch(
   }
 );
 
-/*
- * Builds an image URL from assets
- */
 function getImageUrl(thumbnail) {
   if (!thumbnail) return "";
   return new URL(`../assets/${thumbnail}`, import.meta.url).href;
@@ -130,9 +121,6 @@ function closeEnlargedImage() {
   showEnlargedImage.value = false;
 }
 
-/*
- * Adds a product to the cart, looking up its full data
- */
 async function addToCart(productId) {
   const authStore = useAuthStore();
   const product = products.value.find((p) => p.id === productId);

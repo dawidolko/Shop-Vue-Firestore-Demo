@@ -1,15 +1,12 @@
+/* Loads the sample data into Firestore. A record with an id field keeps it as the id of its document. */
 import admin from "firebase-admin";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-// Ustal __dirname w ES module
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-/*
- * Initialise the Firebase Admin SDK with the Service Account key
- */
 const serviceAccount = JSON.parse(
   fs.readFileSync(path.join(__dirname, "serviceAccountKey.json"), "utf8")
 );
@@ -20,16 +17,10 @@ admin.initializeApp({
 
 const db = admin.firestore();
 
-/*
- * Imports data from a JSON file into a collection
- */
 async function importCollection(collectionName, jsonFilePath) {
   const data = JSON.parse(fs.readFileSync(jsonFilePath, "utf8"));
 
   for (const item of data) {
-    /*
-     * If the data has an "id" field, use it as the document ID
-     */
     const docId = item.id ? item.id.toString() : undefined;
     if (docId) {
       await db.collection(collectionName).doc(docId).set(item);

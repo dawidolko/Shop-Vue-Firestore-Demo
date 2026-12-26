@@ -1,3 +1,4 @@
+<!-- The navigation bar. The cart of a guest is cleared once the user is signed in. -->
 <template>
   <header class="navbar">
     <nav class="navbar-container">
@@ -193,9 +194,6 @@ import { collection, getDocs } from "firebase/firestore";
 const authStore = useAuthStore();
 const router = useRouter();
 
-/*
- * The user name comes from userDoc, fetched after registration or login
- */
 const currentUser = computed(() => authStore.userDoc);
 
 const isMobileMenuOpen = ref(false);
@@ -222,9 +220,6 @@ function handleCartClick() {
 async function handleLogout() {
   await authStore.logout();
   cartCount.value = 0;
-  /*
-   * Optionally redirect to the home page
-   */
   router.push({ name: "home" });
 }
 
@@ -233,9 +228,6 @@ function mobileLogout() {
   handleLogout();
 }
 
-/*
- * Fetch the number of cart items
- */
 async function fetchCartCount() {
   if (authStore.user) {
     try {
@@ -259,9 +251,6 @@ async function fetchCartCount() {
 
 onMounted(() => {
   authStore.getUser().then(() => {
-    /*
-     * Clear the guest cart once the user is logged in
-     */
     if (authStore.user) {
       localStorage.removeItem("guestCart");
     }

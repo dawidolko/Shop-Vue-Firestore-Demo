@@ -1,3 +1,4 @@
+<!-- The main section of the home page with the products. -->
 <template>
   <main class="flex-1 ml-0 sm:ml-64 pt-4">
     <div class="w3-content" style="max-width: 1200px">
@@ -33,11 +34,9 @@
           @blur="collapseSearch" />
         <i class="fa fa-search search-icon" @click="toggleSearch"></i>
       </div>
-      <!-- Product count -->
       <div class="w3-container w3-text-grey" id="products">
         <p>{{ filteredProducts.length }} items</p>
       </div>
-      <!-- Product grid -->
       <div class="w3-row w3-grayscale">
         <div
           v-for="prod in filteredProducts"
@@ -46,9 +45,6 @@
           <div
             class="w3-container product-container"
             style="min-height: 200px; max-height: 200px; position: relative">
-            <!--
-              Image from assets
-            -->
             <img
               :src="getImageUrl(prod.thumbnail)"
               alt="Product Image"
@@ -83,7 +79,6 @@
         <button class="modal-close" @click="closeModal">Close</button>
       </div>
     </div>
-    <!-- Enlarged image modal -->
     <div
       v-if="showEnlargedImage"
       class="image-modal-overlay"
@@ -142,18 +137,12 @@ const filteredProducts = computed(() => {
   );
 });
 
-/*
- * Builds an image URL from the assets folder
- */
 function getImageUrl(thumbnail) {
   return new URL(`../assets/${thumbnail}`, import.meta.url).href;
 }
 
 async function addToCart(productId) {
   const authStore = useAuthStore();
-  /*
-   * Find the product in the passed products array
-   */
   const product = props.products.find((p) => p.id === productId);
   if (!product) {
     modalMessage.value = "Product not found";
@@ -172,14 +161,8 @@ async function addToCart(productId) {
       );
       const docSnap = await getDoc(itemRef);
       if (docSnap.exists()) {
-        /*
-         * Update the quantity if the product is already in the cart
-         */
         await updateDoc(itemRef, { quantity: docSnap.data().quantity + 1 });
       } else {
-        /*
-         * Add a new document to the cart
-         */
         await setDoc(itemRef, {
           title: product.title,
           price: product.price,
@@ -196,9 +179,6 @@ async function addToCart(productId) {
       modalType.value = "error";
     }
   } else {
-    /*
-     * Guests: store the full product data in localStorage
-     */
     let guestCart = JSON.parse(localStorage.getItem("guestCart") || "[]");
     const existingItem = guestCart.find(
       (item) => item.product_id === productId

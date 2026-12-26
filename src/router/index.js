@@ -1,4 +1,4 @@
-// src/router/index.js
+/* src/router/index.js */
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "@/views/HomeView.vue";
 import RegisterView from "@/views/Auth/RegisterView.vue";
@@ -65,9 +65,6 @@ const router = createRouter({
   routes,
 });
 
-/*
- * Global navigation guard protecting routes
- */
 router.beforeEach(async (to) => {
   const authStore = useAuthStore();
   await authStore.getUser();

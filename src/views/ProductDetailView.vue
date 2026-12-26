@@ -1,9 +1,7 @@
+<!-- The page of one product, with a slider when it has more than one picture. -->
 <template>
   <div class="product-detail-box">
     <div class="image-container">
-      <!--
-        Show a slider when there is more than one image
-      -->
       <div v-if="hasMultipleImages" class="slider">
         <button class="arrow-btn left-arrow" @click="prevImage">
           &#10094;
@@ -17,9 +15,6 @@
           &#10095;
         </button>
       </div>
-      <!--
-        Otherwise show a single image
-      -->
       <div v-else class="single-image">
         <img
           :src="getImageUrl(product.thumbnail)"
@@ -55,16 +50,12 @@
         Add to cart
       </button>
     </div>
-    <!-- Modal informacyjny -->
     <div v-if="showModal" class="modal-overlay" @click="closeModal">
       <div class="modal-content" :class="modalType" @click.stop>
         <p>{{ modalMessage }}</p>
         <button class="modal-close" @click="closeModal">Close</button>
       </div>
     </div>
-    <!--
-      Enlarged image modal
-    -->
     <div
       v-if="showImageModal"
       class="image-modal-overlay"
@@ -100,9 +91,6 @@ const showModal = ref(false);
 const modalMessage = ref("");
 const modalType = ref("");
 
-/*
- * Fetches the product from Firestore by ID
- */
 async function fetchProduct() {
   const id = route.params.id;
   try {
@@ -126,9 +114,6 @@ const hasMultipleImages = computed(() => {
   return product.value.images && product.value.images.length > 1;
 });
 
-/*
- * Current slider image
- */
 const currentImage = computed(() => {
   if (hasMultipleImages.value) {
     return product.value.images[currentIndex.value];
@@ -150,9 +135,6 @@ const discountedPrice = computed(() => {
   return product.value.price;
 });
 
-/*
- * Builds an image URL from the src/assets folder
- */
 function getImageUrl(filename) {
   if (!filename) return "";
   return new URL(`../assets/${filename}`, import.meta.url).href;

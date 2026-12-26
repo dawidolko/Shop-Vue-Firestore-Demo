@@ -1,4 +1,4 @@
-// src/firebase.js
+/* The Firebase app and its services. */
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import { getAuth } from "firebase/auth";

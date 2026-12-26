@@ -1,9 +1,6 @@
 <template>
   <div class="flex flex-col min-h-screen">
     <div class="flex flex-grow">
-      <!--
-        Pass the fetched products to MainSection
-      -->
       <MainSection :products="products" />
     </div>
   </div>
@@ -19,9 +16,6 @@ const products = ref([]);
 
 onMounted(async () => {
   try {
-    /*
-     * Fetch all products from the "products" collection in Firestore
-     */
     const productsSnapshot = await getDocs(collection(db, "products"));
     const productsData = [];
     productsSnapshot.forEach((doc) => {

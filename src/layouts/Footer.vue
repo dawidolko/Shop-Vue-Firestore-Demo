@@ -154,9 +154,6 @@ function closeModal() {
   modalType.value = "";
 }
 
-/*
- * Saves the newsletter sign-up to the "newsletter" collection
- */
 async function submitSubscribe() {
   try {
     await addDoc(collection(db, "newsletter"), {
@@ -171,9 +168,6 @@ async function submitSubscribe() {
   }
 }
 
-/*
- * Saves the contact message to the "contact_messages" collection
- */
 async function submitContact() {
   try {
     await addDoc(collection(db, "contact_messages"), {

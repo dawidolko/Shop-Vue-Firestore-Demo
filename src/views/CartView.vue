@@ -95,9 +95,6 @@ const totalPrice = computed(() =>
   )
 );
 
-/*
- * Fetches the cart: Firestore for logged-in users, localStorage for guests
- */
 async function fetchCart() {
   if (authStore.user) {
     try {
@@ -106,13 +103,7 @@ async function fetchCart() {
       cartItems.value = [];
       cartSnapshot.forEach((docSnap) => {
         let data = docSnap.data();
-        /*
-         * Unify the structure: Firestore has a "quantity" field
-         */
         data.pivot = { quantity: data.quantity };
-        /*
-         * Use the document ID as the product ID
-         */
         data.id = docSnap.id;
         cartItems.value.push(data);
       });
@@ -121,9 +112,6 @@ async function fetchCart() {
       openModal("Error fetching cart data", "error");
     }
   } else {
-    /*
-     * Guests: read the data from localStorage
-     */
     let guestCart = JSON.parse(localStorage.getItem("guestCart") || "[]");
     cartItems.value = guestCart.map((item) => ({
       ...item,
@@ -133,9 +121,6 @@ async function fetchCart() {
   }
 }
 
-/*
- * Builds the full path to an image
- */
 function fullImagePath(path) {
   return path
     ? "http://localhost:5173/src/assets/" + path.replace("//", "/")
@@ -154,9 +139,6 @@ function closeModal() {
   modalType.value = "";
 }
 
-/*
- * Increases the quantity, updating Firestore or localStorage
- */
 function increment(item) {
   if (item.pivot.quantity < item.stock) {
     item.pivot.quantity++;
@@ -166,9 +148,6 @@ function increment(item) {
   }
 }
 
-/*
- * Decreases the quantity, updating Firestore or localStorage
- */
 function decrement(item) {
   if (item.pivot.quantity > 1) {
     item.pivot.quantity--;
@@ -196,9 +175,6 @@ async function updateQuantity(item) {
       openModal("Error updating quantity", "error");
     }
   } else {
-    /*
-     * Update the guest cart in localStorage
-     */
     let guestCart = JSON.parse(localStorage.getItem("guestCart") || "[]");
     const index = guestCart.findIndex((g) => g.product_id === item.id);
     if (index !== -1) {
@@ -228,9 +204,6 @@ async function removeItem(productId) {
   }
 }
 
-/*
- * Proceeds to checkout; requires login
- */
 function proceedToCheckout() {
   if (!authStore.user) {
     openModal("You must be logged in to purchase", "error");
@@ -250,34 +223,22 @@ onMounted(() => {
   font-family: Arial, sans-serif;
 }
 
-/*
- * The .hide class stays; it is used in a media query
- */
 .hide {
   display: none;
 }
 
-/*
- * Margin for wider screens
- */
 @media screen and (min-width: 910px) {
   .cart-container {
     margin-left: 300px;
   }
 }
 
-/*
- * Example table width change for screens below 900px
- */
 @media screen and (max-width: 900px) {
   .cart-table {
     width: auto;
   }
 }
 
-/*
- * Hide .hide columns on screens below 920px
- */
 @media screen and (max-width: 920px) {
   .hide {
     display: none;

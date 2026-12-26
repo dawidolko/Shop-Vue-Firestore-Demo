@@ -39,9 +39,6 @@
 import { ref, computed } from "vue";
 import { useAuthStore } from "@/stores/auth";
 
-/*
- * Take userDoc from the store to have the current name
- */
 const authStore = useAuthStore();
 
 const name = ref(authStore.userDoc ? authStore.userDoc.name : "");
