@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- New security rules: a person reads only their own account, cart, orders and addresses, and nobody makes themselves an administrator. Publish them in the Firebase console.
+- The checkout no longer saves card details.
 - The project has its own logo, shown at the top of the README.
 
 ## 1.1 (2026-12-07)

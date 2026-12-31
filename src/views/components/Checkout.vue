@@ -350,12 +350,6 @@ async function submitCheckout() {
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     });
-    await addDoc(collection(db, "payment_details"), {
-      user_id: authStore.user.uid,
-      ...payment,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    });
     const purchasePayload = {
       user_id: authStore.user.uid,
       items: cartItems.map((item) => ({

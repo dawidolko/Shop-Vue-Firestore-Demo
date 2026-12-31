@@ -1,13 +1,52 @@
 rules_version = '2';
+/*
+ * Who may read and write what in the shop. Everybody reads the products. A person reads and writes only their own
+ * account, cart and orders, and never gives themselves the role of an administrator. Messages and the newsletter are
+ * read by administrators alone. Card details are never stored. What is not named here is closed.
+ */
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == userId;
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
     }
-    match /{document=**} {
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role_id == 1;
+    }
+
+    match /products/{product} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
+    }
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.role_id == 0;
+      allow update: if isOwner(userId) && request.resource.data.role_id == resource.data.role_id;
+
+      match /cart/{item} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+    match /purchases/{purchase} {
+      allow read: if isOwner(resource.data.user_id);
+      allow create: if isOwner(request.resource.data.user_id);
+    }
+    match /shipping_details/{entry} {
+      allow read: if isOwner(resource.data.user_id);
+      allow create: if isOwner(request.resource.data.user_id);
+    }
+    match /invoice_details/{entry} {
+      allow read: if isOwner(resource.data.user_id);
+      allow create: if isOwner(request.resource.data.user_id);
+    }
+    match /newsletter/{entry} {
+      allow read: if isAdmin();
+      allow create: if request.auth != null && request.resource.data.keys().hasOnly(['email', 'subscribed_at']);
+    }
+    match /contact_messages/{message} {
+      allow read: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'email', 'subject', 'message', 'sent_at']);
     }
   }
 }

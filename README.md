@@ -128,7 +128,7 @@ const firebaseConfig = {
 
 #### Set Firestore Security Rules:
 
-Configure appropriate security rules for development (tighten for production). The rules used by the project are in [`database/rules.txt`](database/rules.txt): everyone may read, only signed-in users may write, and a user document may only be written by its owner. Paste them into the _Rules_ tab of Firestore.
+Publish the security rules in the console (Firestore Database → Rules). Without them everybody can read the orders and addresses. The rules used by the project are in [`database/rules.txt`](database/rules.txt): everyone may read, only signed-in users may write, and a user document may only be written by its owner. Paste them into the _Rules_ tab of Firestore.
 
 ### 4. Import Sample Data (Optional)
 
@@ -286,7 +286,7 @@ Create the following collections in your Firestore database:
 - **purchases** - Order records
 - **shipping_details** - Shipping information
 - **invoice_details** - Invoice data
-- **payment_details** - Payment information
+- **payment_details** - Sample data only; the shop never stores card details and the rules keep it closed
 - **newsletter** - Newsletter subscriptions
 - **contact_messages** - Customer inquiries
 - **user_product** - Shopping carts of logged-in users
